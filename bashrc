@@ -184,3 +184,22 @@ fi
 if command -v starship >/dev/null 2>&1; then
     eval "$(starship init bash)"
 fi
+
+# ===== Local Proxy Helpers (iKuuuVPN) =====
+proxy_on() {
+    local host="${1:-127.0.0.1}"
+    local port="${2:-7890}"
+    export http_proxy="http://${host}:${port}"
+    export https_proxy="http://${host}:${port}"
+    export all_proxy="socks5h://${host}:${port}"
+    export HTTP_PROXY="$http_proxy"
+    export HTTPS_PROXY="$https_proxy"
+    export ALL_PROXY="$all_proxy"
+    export no_proxy="localhost,127.0.0.1,::1,.local,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
+    export NO_PROXY="$no_proxy"
+    echo "Proxy ON -> http://${host}:${port}"
+}
+proxy_off() {
+    unset http_proxy https_proxy all_proxy HTTP_PROXY HTTPS_PROXY ALL_PROXY no_proxy NO_PROXY
+    echo "Proxy OFF"
+}
