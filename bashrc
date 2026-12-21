@@ -155,3 +155,32 @@ ag() {
 if command -v fnm >/dev/null 2>&1; then
     eval "$(fnm env --use-on-cd --shell bash)"
 fi
+
+# ===== Modern CLI & TUI Enhancements =====
+if command -v eza >/dev/null 2>&1; then
+    alias ls='eza --icons=auto --group-directories-first'
+    alias ll='eza -lh --icons=auto --git --group-directories-first'
+    alias la='eza -lah --icons=auto --git --group-directories-first'
+    alias lt='eza --tree --level=2 --icons=auto --group-directories-first'
+fi
+if command -v bat >/dev/null 2>&1; then
+    alias catp='bat --paging=never'
+fi
+if command -v lazygit >/dev/null 2>&1; then
+    alias lg='lazygit'
+fi
+# Yazi wrapper: press q to cd into last visited folder, Q to stay
+if command -v yazi >/dev/null 2>&1; then
+    y() {
+        local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+        yazi "$@" --cwd-file="$tmp"
+        if cwd="$(command cat -- "$tmp")" && [ -n "$cwd" ] && [ "$cwd" != "$PWD" ]; then
+            builtin cd -- "$cwd"
+        fi
+        rm -f -- "$tmp"
+    }
+fi
+# Starship Modern Prompt (must stay near end of bashrc)
+if command -v starship >/dev/null 2>&1; then
+    eval "$(starship init bash)"
+fi
