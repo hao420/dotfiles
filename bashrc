@@ -195,7 +195,7 @@ proxy_on() {
     export HTTP_PROXY="$http_proxy"
     export HTTPS_PROXY="$https_proxy"
     export ALL_PROXY="$all_proxy"
-    export no_proxy="localhost,127.0.0.1,::1,.local,.cn,mirrors.aliyun.com,mirrors.tuna.tsinghua.edu.cn,mirrors.ustc.edu.cn,registry.npmmirror.com,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
+    export no_proxy="localhost,127.0.0.1,::1,.local,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
     export NO_PROXY="$no_proxy"
     echo "Proxy ON -> http://${host}:${port}"
 }
