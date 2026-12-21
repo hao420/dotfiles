@@ -116,8 +116,11 @@ if ! shopt -oq posix; then
 	fi
 fi
 
-# Created by `pipx` on 2026-01-27 07:15:43
-export PATH="$PATH:/home/hao/.local/bin"
+# Ensure ~/.local/bin (agy, uv, pipx, zoxide) is on PATH once
+case ":$PATH:" in
+    *":$HOME/.local/bin:"*) ;;
+    *) export PATH="$HOME/.local/bin:$PATH" ;;
+esac
 
 [ -f ~/.fzf.bash ] && source ~/.fzf.bash
 # VirtualBox 命令行别名
@@ -127,8 +130,28 @@ set -o vi
 export EDITOR=vim
 # 配置zoxide
 eval "$(zoxide init bash)"
-# 自动启动 ssh-agent (dotfiles 专用)
-if [ -z "$SSH_AGENT_PID" ]; then
-    eval "$(ssh-agent -s)" > /dev/null
-    ssh-add ~/.ssh/id_ed25519 > /dev/null 2>&1
+# 自动复用单实例 ssh-agent (dotfiles 专用)
+export SSH_AUTH_SOCK="$HOME/.ssh/agent.sock"
+if ! ssh-add -l >/dev/null 2>&1; then
+    rc=$?
+    # rc=2 means cannot connect to agent (missing/stale socket)
+    if [ "$rc" -eq 2 ]; then
+        rm -f "$SSH_AUTH_SOCK"
+        eval "$(ssh-agent -a "$SSH_AUTH_SOCK" -s)" > /dev/null
+    fi
+    if [ -f "$HOME/.ssh/id_ed25519" ]; then
+        ssh-add "$HOME/.ssh/id_ed25519" > /dev/null 2>&1 || true
+    fi
+fi
+
+# Antigravity IDE (WSL2 remote launcher, replaces code .)
+ag() {
+    local DIR
+    DIR="$(readlink -f "${1:-.}")"
+    ( "/mnt/c/Users/hp/AppData/Local/Programs/Antigravity IDE/Antigravity IDE.exe" --remote "wsl+$WSL_DISTRO_NAME" "$DIR" > /dev/null 2>&1 & )
+}
+
+# fnm (Fast Node Manager)
+if command -v fnm >/dev/null 2>&1; then
+    eval "$(fnm env --use-on-cd --shell bash)"
 fi
