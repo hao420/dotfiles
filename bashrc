@@ -203,3 +203,9 @@ proxy_off() {
     unset http_proxy https_proxy all_proxy HTTP_PROXY HTTPS_PROXY ALL_PROXY no_proxy NO_PROXY
     echo "Proxy OFF"
 }
+
+# Auto-enable proxy when local 127.0.0.1:7890 is listening
+if timeout 0.2 bash -c 'exec 3<>/dev/tcp/127.0.0.1/7890' 2>/dev/null; then
+    proxy_on > /dev/null
+fi
+
