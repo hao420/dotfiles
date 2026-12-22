@@ -54,7 +54,8 @@ set smartcase
 set incsearch
 
 " Unbind some useless/annoying default key bindings.
-nmap Q <Nop> " 'Q' in normal mode enters Ex mode. You almost never want this.
+" 'Q' in normal mode enters Ex mode. You almost never want this.
+nmap Q <Nop>
 
 " Disable audible bell because it's annoying.
 set noerrorbells visualbell t_vb=
@@ -80,3 +81,12 @@ inoremap <Up>    <ESC>:echoe "Use k"<CR>
 inoremap <Down>  <ESC>:echoe "Use j"<CR>
 " jk 组合键替代 ESC
 inoremap jk <Esc>
+
+" ===== Visual & Catppuccin Mocha =====
+if has('termguicolors')
+    set termguicolors
+endif
+set scrolloff=5
+set signcolumn=yes
+set background=dark
+silent! colorscheme catppuccin_mocha

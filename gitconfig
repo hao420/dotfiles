@@ -9,11 +9,36 @@
 	pager = delta
 [interactive]
 	diffFilter = delta --color-only
+[diff]
+	colorMoved = default
 [delta]
 	navigate = true
 	dark = true
 	side-by-side = true
 	line-numbers = true
-	syntax-theme = base16-256
+	syntax-theme = Catppuccin Mocha
+	blame-palette = "#1e1e2e #181825 #11111b #313244 #45475a"
+	commit-decoration-style = "#6c7086" box ul
+	file-style = "#cdd6f4"
+	file-decoration-style = "#6c7086" ul
+	hunk-header-decoration-style = "#6c7086" box ul
+	hunk-header-file-style = bold "#89b4fa"
+	hunk-header-line-number-style = bold "#a6adc8"
+	hunk-header-style = file line-number syntax
+	line-numbers-left-style = "#6c7086"
+	line-numbers-minus-style = bold "#f38ba8"
+	line-numbers-plus-style = bold "#a6e3a1"
+	line-numbers-right-style = "#6c7086"
+	line-numbers-zero-style = "#6c7086"
+	minus-emph-style = normal "#672a43"
+	minus-style = normal "#3b2235"
+	plus-emph-style = normal "#365041"
+	plus-style = normal "#243435"
+	map-styles = \
+		bold purple => syntax "#494060", \
+		bold blue => syntax "#384361", \
+		bold cyan => syntax "#384d59", \
+		bold yellow => syntax "#544f40"
+	zero-style = syntax
 [merge]
 	conflictstyle = zdiff3
