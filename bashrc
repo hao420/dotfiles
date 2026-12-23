@@ -177,8 +177,8 @@ proxy_off() {
     echo "Proxy OFF"
 }
 
-# Auto-enable proxy when local 127.0.0.1:7890 is listening
-if timeout 0.2 bash -c 'exec 3<>/dev/tcp/127.0.0.1/7890' 2>/dev/null; then
+# Auto-enable proxy only when local 127.0.0.1:7890 is reachable (<=100ms probe)
+if timeout 0.1 bash -c 'exec 3<>/dev/tcp/127.0.0.1/7890 && exec 3>&-' 2>/dev/null; then
     proxy_on > /dev/null
 fi
 
