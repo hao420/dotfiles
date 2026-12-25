@@ -141,6 +141,10 @@ fi
 if command -v lazygit >/dev/null 2>&1; then
     alias lg='lazygit'
 fi
+# Avoid gdb-dashboard ANSI clutter inside cgdb's bottom pane (use \cgdb for cgdb-own flags like --version/-d)
+if command -v cgdb >/dev/null 2>&1; then
+    alias cgdb='cgdb -- -nx'
+fi
 # Yazi wrapper: press q to cd into last visited folder, Q to stay
 if command -v yazi >/dev/null 2>&1; then
     y() {
