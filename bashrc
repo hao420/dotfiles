@@ -182,3 +182,7 @@ if timeout 0.1 bash -c 'exec 3<>/dev/tcp/127.0.0.1/7890 && exec 3>&-' 2>/dev/nul
     proxy_on > /dev/null
 fi
 
+# Use bat as man pager
+export MANPAGER="sh -c 'col -bx | bat -l man -p'"
+export MANROFFOPT="-c"
+
