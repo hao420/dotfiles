@@ -1,0 +1,23 @@
+# WSL2 ~/.local/bin inventory
+# Generated: 2026-12-25T11:27:07Z
+# Note: binaries themselves are NOT tracked in ~/dotfiles.
+
+agy            binary     -                                             1.6.1
+bat            symlink -> /usr/bin/batcat                               bat 0.24.0
+btop           binary     -                                             btop version: [1m1.4.8+87bb161[0m
+delta          binary     -                                             delta 0.25.0
+duf            binary     -                                             duf 0.9.1 (b2f01a1ecbfd1af63015b83296c50a95260f97b1) (built on 2025-09-08)
+fastfetch      binary     -                                             fastfetch 2.73.1 (x86_64)
+fd             symlink -> /usr/bin/fdfind                               fdfind 9.0.0
+fnm            binary     -                                             fnm 1.39.0
+gh             binary     -                                             gh version 2.108.0 (2026-12-16)
+lazydocker     binary     -                                             Version: 0.25.2
+lazygit        binary     -                                             commit=3cabfd90fd2eef7dac055785277f80218f880cd4, build date=2026-12-12T15:22:26Z, build source=binaryRelease, version=0.68.0, os=linux, arch=amd64, git version=2.43.0
+pnpm           binary     -                                             12.30.1
+starship       binary     -                                             starship 1.28.1
+tldr           symlink -> /home/hao/.local/share/uv/tools/tldr/bin/tldr tldr 3.4.4 (Client Specification 2.3)
+uv             binary     -                                             uv 0.10.11
+uvx            binary     -                                             uvx 0.10.11
+ya             binary     -                                             Ya Version: 26.9.1 (8dd895c 2026-09-01) Debug : false Triple : x86_64-unknown-linux-gnu (linux-x86_64) Rustc : 1.98.0 (88d9e12a 2026-08-18)
+yazi           binary     -                                             Yazi Version: 26.9.1 (8dd895c 2026-09-01) Debug : false Triple : x86_64-unknown-linux-gnu (linux-x86_64) Rustc : 1.98.0 (88d9e12a 2026-08-18)
+zoxide         binary     -                                             zoxide 0.9.8
